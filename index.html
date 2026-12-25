@@ -57,6 +57,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .elenco .cual{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.elenco button{font:inherit;font-size:17px;min-height:44px;padding:4px 12px;color:var(--gris);background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}.elenco button:hover{color:#fff}.elenco button[aria-pressed=true]{color:#fff;border-color:var(--t)}
 .dato{margin:10px auto 0;padding:0 10px;max-width:22ch;min-height:4.4em;font-size:18px;line-height:1.35;color:var(--gris)}
 
+.casas{padding:var(--aire) 0 0}.casas>div{padding:0 var(--lado);display:grid;gap:14px;margin-bottom:clamp(20px,3vw,40px)}
+.casas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.casas li{position:relative;overflow:hidden}.casas img{display:block;width:100%;height:auto}.casas b{position:absolute;inset:auto 0 0;padding:44px 18px 14px;font:600 clamp(20px,1.7vw,28px)/1.1 Gotica,serif;background:linear-gradient(transparent,#1b202bd0)}
 .bichos{padding:var(--aire) 0 clamp(24px,4vw,60px)}.bichos>div{padding:0 var(--lado);display:grid;gap:14px}
 .bichos ul{list-style:none;margin:clamp(10px,2vw,28px) auto 0;padding:0 clamp(10px,3vw,50px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1760px}
 .bichos li{text-align:center;padding-bottom:26px}.bichos img{width:100%;height:auto}.bichos b{font:600 clamp(20px,1.7vw,28px)/1.1 Gotica,serif}
@@ -79,7 +81,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fin img{width:min(420px,70vw);height:auto}
 .fin small{color:var(--gris);font-size:17px;max-width:60ch;margin-top:40px}
 
-@media(max-width:820px){.bichos ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:820px){.casas ul{grid-template-columns:repeat(2,minmax(0,1fr))}.casas b{padding:30px 12px 10px}.bichos ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sets>div:first-child{grid-template-columns:1fr}.elenco{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 0;padding:0 14px}.pose img{width:165%}
 .ciudad{background:var(--c)}.ciudad video{aspect-ratio:4/3}.ciudad::after{display:none}.pie,.elvine .pie{position:static;padding:18px var(--lado) 0;text-align:left}.ciudad{display:flex;flex-direction:column}.pie{order:1}.plano,.elvine .plano{position:static;order:2;width:auto;padding:22px var(--lado) 34px}
 .peleas{gap:0}.peleas figure{grid-column:1/-1;background:none}.peleas figcaption{position:static;padding:14px var(--lado) 34px;background:none}.cruce{grid-template-columns:1fr}
@@ -108,7 +110,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section class="peleas" aria-label="Peleas grandes y raids">
   <figure><video src="img/v_guerra.mp4" poster="img/v_guerra.webp" muted loop playsinline preload="none" aria-label="Treinta personas de Aresden y Elvine pelean con magias en Middleland"></video><figcaption><h2>Guerra de treinta</h2><p>Los dos bandos en el mismo lugar y todos tirando magia a la vez.</p></figcaption></figure>
-  <figure><video src="img/v_raid.mp4" poster="img/v_raid.webp" muted loop playsinline preload="none" aria-label="Un grupo pelea contra Abaddon en su sala"></video><figcaption><h3>Abaddon</h3><p>El jefe final. Con ocho personas de nivel 120 cae en unos cinco minutos. Con cinco no se puede.</p></figcaption></figure>
+  <figure><video src="img/v_raid.mp4" poster="img/v_raid.webp" muted loop playsinline preload="none" aria-label="Un grupo pelea contra Abaddon en su sala"></video><figcaption><h3>Abaddon</h3><p>El jefe final. Con ocho personas de nivel 120 cae en unos seis minutos, y no siempre. Con cinco no se puede.</p></figcaption></figure>
   <figure><video src="img/v_demon.mp4" poster="img/v_demon.webp" muted loop playsinline preload="none" aria-label="Un grupo pelea contra Demon en su sala"></video><figcaption><h3>Demon</h3><p>Lo matan tres personas bien equipadas. Una sola no alcanza.</p></figcaption></figure>
 </section>
 
@@ -122,6 +124,11 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div><h3>Peleas por puntería</h3><p>Las magias se apuntan y se esquivan. Paralizado no caminas, pero al que tengas al lado le puedes pegar.</p></div>
     <div><h3>Crusade</h3><p>Aresden y Elvine salen a botarse los edificios. Gana la que deja a la otra sin City Hall, Warehouse, Blacksmith ni Shop.</p></div>
   </div>
+</section>
+
+<section class="casas" aria-label="Edificios de las ciudades">
+  <div><h2>Ocho edificios con nombre</h2><p>Cada ciudad tiene los del original y en el mismo lugar del mapa. A cinco se entra, y en la Crusade cuatro se pueden botar.</p></div>
+  <ul><li><img src="img/ed_hall.webp" alt="City Hall" width="640" height="640" loading="lazy"><b>City Hall</b></li><li><img src="img/ed_iglesia.webp" alt="Church" width="640" height="640" loading="lazy"><b>Church</b></li><li><img src="img/ed_gremio.webp" alt="Guildhall" width="640" height="640" loading="lazy"><b>Guildhall</b></li><li><img src="img/ed_shop.webp" alt="Shop" width="640" height="640" loading="lazy"><b>Shop</b></li><li><img src="img/ed_magia.webp" alt="Magic Tower" width="640" height="640" loading="lazy"><b>Magic Tower</b></li><li><img src="img/ed_comando.webp" alt="Command Hall" width="640" height="640" loading="lazy"><b>Command Hall</b></li><li><img src="img/ed_warehouse.webp" alt="Warehouse" width="640" height="640" loading="lazy"><b>Warehouse</b></li><li><img src="img/ed_blacksmith.webp" alt="Blacksmith" width="640" height="640" loading="lazy"><b>Blacksmith</b></li></ul>
 </section>
 
 <section class="peleas" aria-label="Magias">
@@ -140,11 +147,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <section class="peleas" aria-label="Monstruos y mapas">
-  <figure><video src="img/v_promised.mp4" poster="img/v_promised.webp" muted loop playsinline preload="none" aria-label="Un arquero le dispara a un orco en Promised Land"></video><figcaption><h2>Promised Land</h2><p>Bosque abierto para subir de nivel. El otro bando también caza ahí.</p></figcaption></figure>
+  <figure><video src="img/v_barlog.mp4" poster="img/v_barlog.webp" muted loop playsinline preload="none" aria-label="Un guerrero con hacha de hielo pelea con el Barlog, un demonio alado, en Infernia"></video><figcaption><h2>El Barlog</h2><p>Vive en Infernia, desde el nivel 90. Quema todo lo que tiene alrededor y a veces anda con otros dos.</p></figcaption></figure>
+  <figure><video src="img/v_promised.mp4" poster="img/v_promised.webp" muted loop playsinline preload="none" aria-label="Un arquero le dispara a un orco en Promised Land"></video><figcaption><h3>Promised Land</h3><p>Bosque abierto para subir de nivel. El otro bando también caza ahí.</p></figcaption></figure>
   <figure><video src="img/v_dungeon.mp4" poster="img/v_dungeon.webp" muted loop playsinline preload="none" aria-label="Un asesino pelea con un orco en el dungeon"></video><figcaption><h3>Dungeon</h3><p>Desde el nivel 70. El Asesino aparece por la espalda y pega con dos dagas.</p></figcaption></figure>
   <figure><video src="img/v_battle.mp4" poster="img/v_battle.webp" muted loop playsinline preload="none" aria-label="Una guerrera con el set Magma pelea con un cíclope en Middleland"></video><figcaption><h3>Middleland</h3><p>La tierra de nadie entre las dos ciudades. Aquí andan los cíclopes.</p></figcaption></figure>
   <figure><video src="img/v_giro.mp4" poster="img/v_giro.webp" muted loop playsinline preload="none" aria-label="La cámara da una vuelta completa alrededor de un guerrero con el set God que pelea con el Cronófago"></video><figcaption><h3>Todo en 3D</h3><p>El set God contra el Cronófago, visto por los cuatro costados.</p></figcaption></figure>
   <figure><video src="img/v_interior.mp4" poster="img/v_interior.webp" muted loop playsinline preload="none" aria-label="Una maga dentro de la tienda de magia, con estantes de libros y un círculo de runas en el suelo"></video><figcaption><h3>La tienda de magia</h3><p>Los edificios se visitan por dentro. Acá compras magias y báculos.</p></figcaption></figure>
+  <figure><video src="img/v_portal.mp4" poster="img/v_portal.webp" muted loop playsinline preload="none" aria-label="Una maga parada sobre un portal de piedra con runas encendidas"></video><figcaption><h3>Portales de piedra</h3><p>Están en el suelo, como en el original. Con Recall eliges a cuál de los de tu ciudad volver.</p></figcaption></figure>
 </section>
 </main>
 
