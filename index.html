@@ -38,6 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .acciones{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
 .sets{overflow-x:clip}
+.trailer{padding:0 var(--lado) clamp(20px,3vw,44px);max-width:1500px;margin:0 auto}.trailer video{display:block;width:100%;aspect-ratio:16/9;background:#000}.trailer p{margin:12px 0 0;color:#c9ccd3}
 /* peleas: videos grabados del juego */
 .peleas{padding:clamp(20px,3vw,44px) var(--lado) 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(30px,3.4vw,56px) clamp(16px,1.8vw,32px)}
 .peleas figure{margin:0;grid-column:span 2}
@@ -99,6 +100,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </header>
 
 <main>
+<section class="trailer" aria-label="Video de presentación"><video src="img/v_trailer.mp4" poster="img/v_trailer.webp" controls playsinline preload="none"></video><p>Un minuto de Helbreath Risen, con sonido. Mezcla tomas reales del juego con escenas animadas con IA.</p></section>
 <section class="peleas dos" aria-label="El juego en movimiento">
   <figure><video src="img/v_pvp.mp4" poster="img/v_pvp.webp" muted loop playsinline preload="none" aria-label="Un guerrero de Aresden y uno de Elvine, los dos con HERO, se pelean en la arena"></video><figcaption><h2>Rojo contra azul</h2><p>Aresden y Elvine no se perdonan. Acá, dos HERO en la arena.</p></figcaption></figure>
   <figure><video src="img/v_monstruo.mp4" poster="img/v_monstruo.webp" muted loop playsinline preload="none" aria-label="Un guerrero le pega a un Cronófago, un gigante de reloj"></video><figcaption><h3>El Cronófago</h3><p>Un gigante de reloj. Si sus agujas te alcanzan, lo pagas.</p></figcaption></figure>
@@ -179,7 +181,7 @@ for (const [tipo, tinte, ...sets] of ELENCO) {
 // ---- los videos corren solo cuando se ven; con movimiento reducido parten al tocarlos ----
 const alaVista = new Set(), corre = (v) => { const si = alaVista.has(v) && (!quieto || v.dataset.pide); if (si) v.play().catch(() => {}); else v.pause(); };
 const mira = new IntersectionObserver((l) => { for (const e of l) { e.isIntersecting ? alaVista.add(e.target) : alaVista.delete(e.target); corre(e.target); } }, { threshold: 0.25 });
-for (const v of document.querySelectorAll('video')) { mira.observe(v); if (quieto) v.onclick = () => { v.dataset.pide = v.dataset.pide ? '' : 1; corre(v); }; }
+for (const v of document.querySelectorAll('video[muted]')) { mira.observe(v); if (quieto) v.onclick = () => { v.dataset.pide = v.dataset.pide ? '' : 1; corre(v); }; }
 </script>
 </body>
 </html>
