@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- los íconos del juego instalado (manifest.json del juego) se leen desde acá: img/icono_512.png img/icono_redondo.png img/icono_192.png -->
+<link rel="apple-touch-icon" href="img/icono_iphone.png">
 <title>Helbreath Risen</title>
 <meta name="description" content="Helbreath en 3D, en el navegador: dos ciudades en guerra, sets nuevos, magias y monstruos.">
 <meta property="og:title" content="Helbreath Risen">
@@ -46,6 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sets{overflow-x:clip}
 .trailer{padding:0 var(--lado) clamp(20px,3vw,44px);max-width:1500px;margin:0 auto}.trailer video{display:block;width:100%;aspect-ratio:16/9;background:#000}.trailer p{margin:12px 0 0;color:#c9ccd3}
 .descarga{padding-top:var(--aire)}.descarga .acciones{justify-content:flex-start;margin:20px 0}.descarga summary{cursor:pointer;color:var(--oro)}
+.tele{display:grid;grid-template-columns:2fr 1fr;gap:14px;max-width:980px;margin-top:20px}.tele figure{margin:0;padding:8px 14px;border-radius:22px;background:#0b0b0d;border:2px solid #45454d;align-self:start}.tele .uno{grid-row:span 2}.tele img,.tele video{display:block;width:100%;height:auto;aspect-ratio:1080/499;border-radius:10px}.celu .pronto{margin-top:18px;color:#f1e6c8}.pronto b{margin-right:8px;padding:4px 10px;border:1px solid var(--oro);color:var(--oro);font-weight:600}@media(max-width:760px){.tele{grid-template-columns:1fr 1fr;gap:8px}.tele .uno{grid-column:1/-1;grid-row:auto}.tele figure{padding:5px 8px;border-radius:14px}}
 .trailer h2{margin:0 0 14px}.fotos{padding:var(--aire) var(--lado) 0}.fotos h2{margin:0 0 18px}.fotos div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,16px)}.fotos img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}@media(max-width:760px){.fotos div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* peleas: videos grabados del juego */
 .peleas{padding:clamp(20px,3vw,44px) var(--lado) 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(30px,3.4vw,56px) clamp(16px,1.8vw,32px)}
@@ -183,6 +186,17 @@ button{font:inherit;color:inherit;cursor:pointer}
   <figure><video src="img/v_giro.mp4" poster="img/v_giro.webp" muted loop playsinline preload="none" aria-label="La cámara da una vuelta completa alrededor de un guerrero con el set God que pelea con el Cronófago"></video><figcaption><h3>Todo en 3D</h3><p>El set God contra el Cronófago, visto por los cuatro costados.</p></figcaption></figure>
   <figure><video src="img/v_interior.mp4" poster="img/v_interior.webp" muted loop playsinline preload="none" aria-label="Una maga dentro de la tienda de magia, con estantes de libros y un círculo de runas en el suelo"></video><figcaption><h3>La tienda de magia</h3><p>Los edificios se visitan por dentro. Acá compras magias y báculos.</p></figcaption></figure>
   <figure><video src="img/v_portal.mp4" poster="img/v_portal.webp" muted loop playsinline preload="none" aria-label="Una maga parada sobre un portal de piedra con runas encendidas"></video><figcaption><h3>Portales de piedra</h3><p>Están en el suelo, como en el original. Con Recall abres el mapa de tu ciudad y tocas dónde quieres aparecer.</p></figcaption></figure>
+</section>
+
+<section class="trailer descarga celu" id="celular">
+  <h2>También en el celular</h2>
+  <p>Ábrelo en Chrome y juega con tu mismo personaje. Con Instalar en el teléfono queda su ícono en tu pantalla de inicio.</p>
+  <div class="tele">
+    <figure class="uno"><video src="img/c_celular.mp4" poster="img/c_celular.webp" muted loop playsinline preload="none" aria-label="Una maga pelea con orcos en un celular: un pulgar en la palanca y el otro en las magias"></video></figure>
+    <figure><img src="img/c_guerrero.webp" width="1080" height="499" loading="lazy" alt="Un guerrero pelea con un orco en el celular"></figure>
+    <figure><img src="img/c_magias.webp" width="1080" height="499" loading="lazy" alt="La ventana de magias en el celular"></figure>
+  </div>
+  <p class="pronto"><b>Muy pronto</b> La aplicación para Android. Por ahora está en beta desde Chrome.</p>
 </section>
 
 <section class="trailer descarga" id="descarga">
