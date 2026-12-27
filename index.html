@@ -28,13 +28,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 .boton{display:inline-block;padding:12px 26px 14px;border:0;background:var(--oro);color:#231806;font:600 21px/1.2 Grenze,serif;text-decoration:none}
 .boton:hover{background:#f3c878}
+.portada .boton.sec{background:#1b202be0}.portada>p{text-shadow:0 1px 3px #000,0 0 14px #000c}
 .boton.sec{background:none;box-shadow:inset 0 0 0 2px #ece5d680;color:var(--hueso)}.boton.sec:hover{box-shadow:inset 0 0 0 2px var(--hueso)}
-.boton.cerrado{background:#3a4252;color:#b9bfca;cursor:not-allowed}
+.boton.discord{background:#5865f2;color:#fff}.boton.discord:hover{background:#6f7af5}
 
 /* entrada */
 .portada .estado{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;font-size:20px;color:#d3f5c9;max-width:none;width:fit-content;margin-inline:auto;padding:5px 16px 7px;background:#1b202bd9}.estado i{width:11px;height:11px;border-radius:50%;background:#6fdc5c;box-shadow:0 0 12px #6fdc5c}
 .tester{margin-top:18px;width:min(560px,100%);padding:18px 20px;background:#1b202bf2;box-shadow:inset 0 0 0 1px #e2b25a80;text-align:left}.tester[hidden]{display:none}.tester label{display:block;font-size:19px;line-height:1.35;margin-bottom:12px}
-.tester div{display:flex;flex-wrap:wrap;gap:10px}.tester input{flex:1 1 220px;min-width:0;padding:11px 14px;border:0;background:#ece5d6;color:#231806;font:400 19px/1.3 Grenze,serif}.tester small{display:block;margin-top:10px;color:var(--gris)}.portada .tester p{margin:8px 0 0;font-size:19px;color:#bfe8b4;max-width:none}.tester p:empty{display:none}
+.tester div{display:flex;flex-wrap:wrap;gap:10px}.tester input{flex:1 1 220px;min-width:0;padding:11px 14px;border:0;background:#ece5d6;color:#231806;font:400 19px/1.3 Grenze,serif}.tester small{display:block;margin-top:10px;color:var(--gris)}.portada .tester p{margin:8px 0 0;font-size:19px;color:#bfe8b4;max-width:none}.tester p:empty{display:none}.tester .ya{align-items:center;justify-content:space-between;margin-top:16px;padding-top:16px;border-top:1px solid #e2b25a50}.tester .ya span{flex:1 1 230px;font-size:19px;line-height:1.35}.tester b{color:var(--oro);font-weight:600}
 .portada{position:relative;min-height:100svh;display:grid;align-content:end;justify-items:center;padding:0 var(--lado) clamp(36px,7vh,80px);text-align:center;isolation:isolate}
 .portada::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1b202b00 45%,#1b202bcc 78%,var(--pizarra)),url(img/inicio.webp) center 30%/cover}
 .portada h1 img{width:min(760px,86vw,92svh);height:auto;margin:0 auto;filter:drop-shadow(0 10px 40px #000c)}
@@ -102,14 +103,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 <header class="portada">
   <h1><img src="img/logo.webp" alt="Helbreath Risen" width="921" height="667"></h1>
   <p>El Helbreath de siempre, hecho de nuevo en 3D. Se juega en el navegador o con el programa para Windows y Mac.</p>
-  <p class="estado"><i></i>Servidor online, en prueba cerrada</p>
-  <div class="acciones"><button class="boton" id="quiero" type="button" aria-expanded="false" aria-controls="tester">Quiero ser tester</button><button class="boton cerrado" type="button" disabled>Entrar a jugar: próximamente</button><a class="boton sec" href="#descarga">Descargar</a><a class="boton sec" href="guia/index.html">Guía del juego</a></div>
-  <form class="tester" id="tester" hidden>
-    <label for="correo">Deja tu correo y te llega la invitación con los pasos para entrar. Tenemos cupos limitados.</label>
-    <div><input id="correo" type="email" name="correo" autocomplete="email" maxlength="120" placeholder="tu@correo.com" required><button class="boton" type="submit">Anotarme</button></div>
-    <small>Lo usamos solo para invitarte a probar el juego.</small>
-    <p role="status" id="aviso"></p>
-  </form>
+  <p class="estado"><i></i>Servidor online, beta abierta</p>
+  <div class="acciones"><button class="boton" id="quiero" type="button" aria-expanded="false" aria-controls="tester">Entrar a jugar</button><a class="boton discord" href="https://discord.gg/Dy9cKG7u4" target="_blank" rel="noopener">Discord</a><a class="boton sec" href="#descarga">Descargar</a><a class="boton sec" href="guia/index.html">Guía del juego</a></div>
+  <div class="tester" id="tester" hidden>
+    <form id="anota">
+      <label for="correo"><b>Es tu primera vez:</b> deja tu correo. En unos minutos te llega la invitación con los pasos para entrar.</label>
+      <div><input id="correo" type="email" name="correo" autocomplete="email" maxlength="120" placeholder="tu@correo.com" required><button class="boton" type="submit">Quiero entrar</button></div>
+      <p role="status" id="aviso"></p>
+    </form>
+    <div class="ya"><span><b>Ya te llegó la invitación:</b> entra con ese mismo correo y te mandamos un código.</span><a class="boton" href="https://helbreathrisenplay.paccot.uno">Abrir el juego</a></div>
+    <small>Es una beta gratis y con cupos limitados: vas a encontrar errores. Usamos tu correo solo para darte acceso.</small>
+  </div>
 </header>
 
 <main>
@@ -182,18 +186,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section class="trailer descarga" id="descarga">
   <h2>Descarga el juego</h2>
-  <p>Es el mismo juego de la web, con el mismo servidor y tus mismos personajes, en su propia ventana. Entras con el correo con el que te anotaste como tester.</p>
+  <p>Es el mismo juego de la web, con el mismo servidor y tus mismos personajes, en su propia ventana. Entras con el mismo correo de tu invitación.</p>
   <div class="acciones"><a class="boton" href="https://github.com/juanmanuel-arch/helbreath-risen/releases/download/programa-1.0.0/HelbreathRisen-Windows.exe">Windows 10 y 11 (115 MB)</a><a class="boton" href="https://github.com/juanmanuel-arch/helbreath-risen/releases/download/programa-1.0.0/HelbreathRisen-Mac.dmg">Mac (207 MB)</a></div>
   <details><summary>Si Windows o el Mac muestran un aviso al abrirlo</summary>
     <p>El programa todavía no tiene firma digital, por eso aparece.</p>
     <p>En Windows: toca Más información y después Ejecutar de todas formas.</p>
     <p>En Mac: arrastra el juego a Aplicaciones y ábrelo. Si lo bloquea, entra a Ajustes del Sistema, Privacidad y seguridad, y toca Abrir de todos modos.</p></details>
 </section>
+
+<section class="trailer descarga" id="discord">
+  <h2>Conversemos en Discord</h2>
+  <p>Ahí puedes dar tu opinión, avisar de errores, armar party y pelear por tu ciudad con más gente.</p>
+  <div class="acciones"><a class="boton discord" href="https://discord.gg/Dy9cKG7u4" target="_blank" rel="noopener">Entrar al Discord</a></div>
+</section>
 </main>
 
 <footer class="fin">
   <img src="img/logo.webp" alt="" width="921" height="667" loading="lazy">
-  <a class="boton" id="quiero2" href="#tester">Quiero ser tester</a>
+  <div class="acciones"><a class="boton" id="quiero2" href="#tester">Entrar a jugar</a><a class="boton discord" href="https://discord.gg/Dy9cKG7u4" target="_blank" rel="noopener">Discord</a></div>
   <p>Niveles, sets, items, magias, quests y eventos están explicados en la <a href="guia/index.html" style="color:var(--oro)">guía del juego</a>.</p>
   <small>Proyecto personal hecho por un jugador de Helbreath. No tiene relación con los dueños del juego original.</small>
 </footer>
@@ -201,13 +211,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script>
 const $ = (i) => document.getElementById(i), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// ---- anotarse como tester: el correo llega a un formulario privado, aquí no se guarda nada ----
+// ---- anotarse en la beta: el correo llega a un formulario privado, aquí no se guarda nada ----
 const abreTester = (si) => { $('tester').hidden = !si; $('quiero').setAttribute('aria-expanded', si); if (si) $('correo').focus({ preventScroll: true }); };
 $('quiero').onclick = () => abreTester($('tester').hidden);
 $('quiero2').onclick = (e) => { e.preventDefault(); abreTester(true); $('tester').scrollIntoView({ block: 'center' }); };
-$('tester').onsubmit = async (e) => {
+if (location.hash === '#jugar') abreTester(true);
+$('anota').onsubmit = async (e) => {
   e.preventDefault(); const b = e.target.querySelector('button'), a = $('aviso'); b.disabled = true; a.textContent = 'Enviando…';
-  try { await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdKppQp4BHu2JzVTmOwCuOg9vDDiVZoL1OXz1iQGjr2pMvTFw/formResponse', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ 'entry.633294473': $('correo').value.trim() }) }); a.textContent = 'Listo. En unos minutos te llega un correo con los pasos para entrar. Si no lo ves, revisa el spam.'; $('correo').value = ''; }
+  try { await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdKppQp4BHu2JzVTmOwCuOg9vDDiVZoL1OXz1iQGjr2pMvTFw/formResponse', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ 'entry.633294473': $('correo').value.trim() }) }); a.textContent = 'Listo. En unos minutos te llega la invitación; si no la ves, revisa el spam. Cuando la tengas, toca Abrir el juego.'; $('correo').value = ''; }
   catch { a.textContent = 'No se pudo enviar. Revisa tu conexión y prueba de nuevo.'; }
   b.disabled = false;
 };
