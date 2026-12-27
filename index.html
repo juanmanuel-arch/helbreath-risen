@@ -104,7 +104,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <p class="estado"><i></i>Servidor online, en prueba cerrada</p>
   <div class="acciones"><button class="boton" id="quiero" type="button" aria-expanded="false" aria-controls="tester">Quiero ser tester</button><button class="boton cerrado" type="button" disabled>Entrar a jugar: próximamente</button><a class="boton sec" href="guia/index.html">Guía del juego</a></div>
   <form class="tester" id="tester" hidden>
-    <label for="correo">Deja tu correo y te avisamos cuando te toque entrar. Partimos con pocos jugadores.</label>
+    <label for="correo">Deja tu correo y te llega la invitación con los pasos para entrar. Tenemos cupos limitados.</label>
     <div><input id="correo" type="email" name="correo" autocomplete="email" maxlength="120" placeholder="tu@correo.com" required><button class="boton" type="submit">Anotarme</button></div>
     <small>Lo usamos solo para invitarte a probar el juego.</small>
     <p role="status" id="aviso"></p>
@@ -196,7 +196,7 @@ $('quiero').onclick = () => abreTester($('tester').hidden);
 $('quiero2').onclick = (e) => { e.preventDefault(); abreTester(true); $('tester').scrollIntoView({ block: 'center' }); };
 $('tester').onsubmit = async (e) => {
   e.preventDefault(); const b = e.target.querySelector('button'), a = $('aviso'); b.disabled = true; a.textContent = 'Enviando…';
-  try { await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdKppQp4BHu2JzVTmOwCuOg9vDDiVZoL1OXz1iQGjr2pMvTFw/formResponse', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ 'entry.633294473': $('correo').value.trim() }) }); a.textContent = 'Listo, quedaste en la lista. Te escribimos cuando te toque.'; $('correo').value = ''; }
+  try { await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdKppQp4BHu2JzVTmOwCuOg9vDDiVZoL1OXz1iQGjr2pMvTFw/formResponse', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ 'entry.633294473': $('correo').value.trim() }) }); a.textContent = 'Listo. En unos minutos te llega un correo con los pasos para entrar. Si no lo ves, revisa el spam.'; $('correo').value = ''; }
   catch { a.textContent = 'No se pudo enviar. Revisa tu conexión y prueba de nuevo.'; }
   b.disabled = false;
 };
