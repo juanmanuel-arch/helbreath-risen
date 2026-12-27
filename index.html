@@ -102,9 +102,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 <header class="portada">
   <h1><img src="img/logo.webp" alt="Helbreath Risen" width="921" height="667"></h1>
-  <p>El Helbreath de siempre, hecho de nuevo en 3D. Se juega en el navegador o con el programa para Windows y Mac.</p>
+  <p>El Helbreath de siempre, hecho de nuevo en 3D. Se juega en el navegador, sin instalar nada.</p>
   <p class="estado"><i></i>Servidor online, beta abierta</p>
-  <div class="acciones"><button class="boton" id="quiero" type="button" aria-expanded="false" aria-controls="tester">Entrar a jugar</button><a class="boton discord" href="https://discord.gg/Dy9cKG7u4" target="_blank" rel="noopener">Discord</a><a class="boton sec" href="#descarga">Descargar</a><a class="boton sec" href="guia/index.html">Guía del juego</a></div>
+  <div class="acciones"><button class="boton" id="quiero" type="button" aria-expanded="false" aria-controls="tester">Entrar a jugar</button><a class="boton discord" href="https://discord.gg/Dy9cKG7u4" target="_blank" rel="noopener">Discord</a><a class="boton sec" href="guia/index.html">Guía del juego</a></div>
   <div class="tester" id="tester" hidden>
     <form id="anota">
       <label for="correo"><b>Es tu primera vez:</b> deja tu correo. En unos minutos te llega la invitación con los pasos para entrar.</label>
@@ -185,9 +185,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <section class="trailer descarga" id="descarga">
-  <h2>Descarga el juego</h2>
-  <p>Es el mismo juego de la web, con el mismo servidor y tus mismos personajes, en su propia ventana. Entras con el mismo correo de tu invitación.</p>
-  <div class="acciones"><a class="boton" href="https://github.com/juanmanuel-arch/helbreath-risen/releases/download/programa-1.0.0/HelbreathRisen-Windows.exe">Windows 10 y 11 (115 MB)</a><a class="boton" href="https://github.com/juanmanuel-arch/helbreath-risen/releases/download/programa-1.0.0/HelbreathRisen-Mac.dmg">Mac (207 MB)</a></div>
+  <h2>¿Prefieres instalarlo?</h2>
+  <p>Te recomendamos jugar en la web: es lo más fácil, entras al momento y no instalas nada. Si igual quieres tenerlo como programa en tu computador, es el mismo juego, con el mismo servidor y tus mismos personajes. Entras con el mismo correo de tu invitación.</p>
+  <div class="acciones"><a class="boton" id="quiero3" href="#tester">Jugar en la web (recomendado)</a></div>
+  <div class="acciones"><a class="boton sec" href="https://github.com/juanmanuel-arch/helbreath-risen/releases/download/programa-1.0.0/HelbreathRisen-Windows.exe">Programa para Windows (115 MB)</a><a class="boton sec" href="https://github.com/juanmanuel-arch/helbreath-risen/releases/download/programa-1.0.0/HelbreathRisen-Mac.dmg">Programa para Mac (207 MB)</a></div>
   <details><summary>Si Windows o el Mac muestran un aviso al abrirlo</summary>
     <p>El programa todavía no tiene firma digital, por eso aparece.</p>
     <p>En Windows: toca Más información y después Ejecutar de todas formas.</p>
@@ -214,7 +215,7 @@ const $ = (i) => document.getElementById(i), quieto = matchMedia('(prefers-reduc
 // ---- anotarse en la beta: el correo llega a un formulario privado, aquí no se guarda nada ----
 const abreTester = (si) => { $('tester').hidden = !si; $('quiero').setAttribute('aria-expanded', si); if (si) $('correo').focus({ preventScroll: true }); };
 $('quiero').onclick = () => abreTester($('tester').hidden);
-$('quiero2').onclick = (e) => { e.preventDefault(); abreTester(true); $('tester').scrollIntoView({ block: 'center' }); };
+for (const i of ['quiero2', 'quiero3']) $(i).onclick = (e) => { e.preventDefault(); abreTester(true); $('tester').scrollIntoView({ block: 'center' }); };
 if (location.hash === '#jugar') abreTester(true);
 $('anota').onsubmit = async (e) => {
   e.preventDefault(); const b = e.target.querySelector('button'), a = $('aviso'); b.disabled = true; a.textContent = 'Enviando…';
