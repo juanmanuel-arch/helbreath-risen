@@ -101,6 +101,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:821px) and (max-width:1120px){.peleas figure{grid-column:span 3}}
+  .portada .nota{max-width:34rem;margin:1rem auto 0;font-size:.92rem;opacity:.9}
 </style>
 </head>
 <body>
@@ -108,16 +109,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <h1><img src="img/logo.webp" alt="Helbreath Risen" width="921" height="667"></h1>
   <p>El Helbreath de siempre, hecho de nuevo en 3D. Se juega en el navegador, sin instalar nada.</p>
   <p class="estado"><i></i>Servidor online, beta abierta</p>
-  <div class="acciones"><button class="boton" id="quiero" type="button" aria-expanded="false" aria-controls="tester">Entrar a jugar</button><a class="boton discord" href="https://discord.gg/Dy9cKG7u4" target="_blank" rel="noopener">Discord</a><a class="boton sec" href="guia/index.html">Guía del juego</a></div>
-  <div class="tester" id="tester" hidden>
-    <form id="anota">
-      <label for="correo"><b>Es tu primera vez:</b> deja tu correo. En unos minutos te llega la invitación con los pasos para entrar.</label>
-      <div><input id="correo" type="email" name="correo" autocomplete="email" maxlength="120" placeholder="tu@correo.com" required><button class="boton" type="submit">Quiero entrar</button></div>
-      <p role="status" id="aviso"></p>
-    </form>
-    <div class="ya"><span><b>Ya te llegó la invitación:</b> entra con ese mismo correo y te mandamos un código.</span><a class="boton" href="https://helbreathrisenplay.paccot.uno">Abrir el juego</a></div>
-    <small>Es una beta gratis y con cupos limitados: vas a encontrar errores. Usamos tu correo solo para darte acceso.</small>
-  </div>
+  <div class="acciones"><a class="boton" id="quiero" href="https://helbreathrisenplay.paccot.uno">Entrar a jugar</a><a class="boton discord" href="https://discord.gg/Dy9cKG7u4" target="_blank" rel="noopener">Discord</a><a class="boton sec" href="guia/index.html">Guía del juego</a></div>
+  <p class="nota">La primera vez escribes tu correo, te llega un código de 6 números y entras. Es una beta gratis: vas a encontrar errores. Usamos tu correo solo para darte acceso.</p>
 </header>
 
 <main>
@@ -138,9 +131,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <figure><video src="img/g_arquera.mp4" poster="img/g_arquera.webp" muted loop playsinline preload="none" aria-label="Una arquera pelea con gólems de hielo en Icebound"></video><figcaption><h3>Arquera en Icebound</h3><p>Gólems de hielo en la nieve, a flechazos.</p></figcaption></figure>
   <figure><video src="img/g_wyvern.mp4" poster="img/g_wyvern.webp" muted loop playsinline preload="none" aria-label="Un party de cuatro pelea con el Wyvern"></video><figcaption><h3>Raid al Wyvern</h3><p>Un party de cuatro contra el dragón de hielo.</p></figcaption></figure>
   <figure><video src="img/j_demon.mp4" poster="img/j_demon.webp" muted loop playsinline preload="none" aria-label="Un party de tres pelea con Demon en Tower of Hell"></video><figcaption><h3>Raid al Demon</h3><p>Lo matan tres personas bien equipadas. Una sola no alcanza.</p></figcaption></figure>
-  <figure><video src="img/j_gremio.mp4" poster="img/j_gremio.webp" muted loop playsinline preload="none" aria-label="Una maga recorre el Guildhall"></video><figcaption><h3>El Guildhall</h3><p>El punto de encuentro de cada ciudad: ahí están los maestros de las seis profesiones y se fundan los guilds.</p></figcaption></figure>
+  <figure><video src="img/j_gremio.mp4" poster="img/j_gremio.webp" muted loop playsinline preload="none" aria-label="Una maga recorre el Profession Hall"></video><figcaption><h3>El Profession Hall</h3><p>Ahí están los seis maestros. Hablas con ellos para elegir tu profesión o cambiarla.</p></figcaption></figure>
   <figure><video src="img/j_meteoro.mp4" poster="img/j_meteoro.webp" muted loop playsinline preload="none" aria-label="Una maga carga un Meteor Strike y lo tira sobre un grupo"></video><figcaption><h3>Meteor Strike</h3><p>Cargas y haces clic donde quieres que caiga. Al que se quede ahí le cae entero.</p></figcaption></figure>
-  <figure><video src="img/j_aresden.mp4" poster="img/j_aresden.webp" muted loop playsinline preload="none" aria-label="Un guerrero corre por Aresden de día"></video><figcaption><h3>Aresden de día</h3><p>Corriendo desde el Guildhall al City Hall.</p></figcaption></figure>
+  <figure><video src="img/j_aresden.mp4" poster="img/j_aresden.webp" muted loop playsinline preload="none" aria-label="Un guerrero corre por Aresden de día"></video><figcaption><h3>Aresden de día</h3><p>Corriendo desde el Profession Hall al City Hall.</p></figcaption></figure>
   <figure><video src="img/j_elvine.mp4" poster="img/j_elvine.webp" muted loop playsinline preload="none" aria-label="Una maga corre por Elvine de noche"></video><figcaption><h3>Elvine de noche</h3><p>Se hace de noche, llueve y nieva mientras juegas.</p></figcaption></figure>
 </section>
 
@@ -201,8 +194,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section class="trailer descarga" id="descarga">
   <h2>¿Prefieres instalarlo?</h2>
-  <p>Te recomendamos jugar en la web: es lo más fácil, entras al momento y no instalas nada. Si igual quieres tenerlo como programa en tu computador, es el mismo juego, con el mismo servidor y tus mismos personajes. Entras con el mismo correo de tu invitación.</p>
-  <div class="acciones"><a class="boton" id="quiero3" href="#tester">Jugar en la web (recomendado)</a></div>
+  <p>Te recomendamos jugar en la web: es lo más fácil, entras al momento y no instalas nada. Si igual quieres tenerlo como programa en tu computador, es el mismo juego, con el mismo servidor y tus mismos personajes. Entras con el mismo correo.</p>
+  <div class="acciones"><a class="boton" id="quiero3" href="https://helbreathrisenplay.paccot.uno">Jugar en la web (recomendado)</a></div>
   <div class="acciones"><a class="boton sec" href="https://github.com/juanmanuel-arch/helbreath-risen/releases/download/programa-1.0.0/HelbreathRisen-Windows.exe">Programa para Windows (115 MB)</a><a class="boton sec" href="https://github.com/juanmanuel-arch/helbreath-risen/releases/download/programa-1.0.0/HelbreathRisen-Mac.dmg">Programa para Mac (207 MB)</a></div>
   <details><summary>Si Windows o el Mac muestran un aviso al abrirlo</summary>
     <p>El programa todavía no tiene firma digital, por eso aparece.</p>
@@ -219,7 +212,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <footer class="fin">
   <img src="img/logo.webp" alt="" width="921" height="667" loading="lazy">
-  <div class="acciones"><a class="boton" id="quiero2" href="#tester">Entrar a jugar</a><a class="boton discord" href="https://discord.gg/Dy9cKG7u4" target="_blank" rel="noopener">Discord</a></div>
+  <div class="acciones"><a class="boton" id="quiero2" href="https://helbreathrisenplay.paccot.uno">Entrar a jugar</a><a class="boton discord" href="https://discord.gg/Dy9cKG7u4" target="_blank" rel="noopener">Discord</a></div>
   <p>Niveles, sets, items, magias, quests y eventos están explicados en la <a href="guia/index.html" style="color:var(--oro)">guía del juego</a>.</p>
   <small>Proyecto personal hecho por un jugador de Helbreath. No tiene relación con los dueños del juego original.</small>
 </footer>
@@ -227,17 +220,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script>
 const $ = (i) => document.getElementById(i), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// ---- anotarse en la beta: el correo llega a un formulario privado, aquí no se guarda nada ----
-const abreTester = (si) => { $('tester').hidden = !si; $('quiero').setAttribute('aria-expanded', si); if (si) $('correo').focus({ preventScroll: true }); };
-$('quiero').onclick = () => abreTester($('tester').hidden);
-for (const i of ['quiero2', 'quiero3']) $(i).onclick = (e) => { e.preventDefault(); abreTester(true); $('tester').scrollIntoView({ block: 'center' }); };
-if (location.hash === '#jugar') abreTester(true);
-$('anota').onsubmit = async (e) => {
-  e.preventDefault(); const b = e.target.querySelector('button'), a = $('aviso'); b.disabled = true; a.textContent = 'Enviando…';
-  try { await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdKppQp4BHu2JzVTmOwCuOg9vDDiVZoL1OXz1iQGjr2pMvTFw/formResponse', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ 'entry.633294473': $('correo').value.trim() }) }); a.textContent = 'Listo. En unos minutos te llega la invitación; si no la ves, revisa el spam. Cuando la tengas, toca Abrir el juego.'; $('correo').value = ''; }
-  catch { a.textContent = 'No se pudo enviar. Revisa tu conexión y prueba de nuevo.'; }
-  b.disabled = false;
-};
 
 // ---- las seis profesiones de frente, cada una con dos sets ----
 const ELENCO = [['Guerrero', '#ff5a4a', ['dk_hombre', 'Dark Knight', 'Espadón. Pegas 30 % más'], ['magma_mujer', 'Magma', 'Espadón. A quien te pega de cerca le devuelves daño'], ['frost_hombre', 'Frostguard', 'Hacha de hielo. Nadie te empuja ni te paraliza']], ['Paladín', '#f0d58a', ['god_hombre', 'God', 'Espada y escudo. Recuperas vida mientras peleas'], ['bastion_mujer', 'Bastion', 'Martillo y escudo. Recibes 30 % menos de daño'], ['ciudadela_hombre', 'Citadel', 'Espada y escudo. Aguantas más y devuelves golpes']], ['Mago', '#8f9cff', ['astral_m_mujer', 'Astral', 'Báculo. Tus magias no gastan maná'], ['dk_m_hombre', 'Dark Mage', 'Báculo. Tus magias pegan 20 % más'], ['fenix_m_mujer', 'Phoenix', 'Báculo. Recuperas vida y pegas 10 % más']], ['Battle Mage', '#ff8a2a', ['runa_hombre', 'Runeblade', 'Estoque y escudo. Golpes y magias pegan 15 % más'], ['arcano_mujer', 'Spellguard', 'Estoque y escudo. No te cortan el casteo'], ['tempest_hombre', 'Tempest', 'Estoque y escudo. Todo lo haces 15 % más rápido']], ['Arquero', '#4fb8a2', ['halcon_hombre', 'Falcon', 'Arco. Corres y disparas 15 % más rápido'], ['montaraz_mujer', 'Ranger', 'Arco. Tus flechas pegan 20 % más'], ['duna_hombre', 'Dune', 'Arco. Esquivas más y corres 10 % más rápido']], ['Asesino', '#b57bff', ['phantom_mujer', 'Phantom', 'Dagas. Por la espalda pegas mucho más'], ['vibora_hombre', 'Viper', 'Dagas. Esquivas más y recibes menos daño'], ['parca_mujer', 'Reaper', 'Guadañas cortas. Parte del daño te vuelve en vida']]];
