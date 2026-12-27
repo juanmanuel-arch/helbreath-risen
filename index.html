@@ -43,6 +43,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .sets{overflow-x:clip}
 .trailer{padding:0 var(--lado) clamp(20px,3vw,44px);max-width:1500px;margin:0 auto}.trailer video{display:block;width:100%;aspect-ratio:16/9;background:#000}.trailer p{margin:12px 0 0;color:#c9ccd3}
+.descarga{padding-top:var(--aire)}.descarga .acciones{justify-content:flex-start;margin:20px 0}.descarga summary{cursor:pointer;color:var(--oro)}
 .trailer h2{margin:0 0 14px}.fotos{padding:var(--aire) var(--lado) 0}.fotos h2{margin:0 0 18px}.fotos div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,16px)}.fotos img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}@media(max-width:760px){.fotos div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* peleas: videos grabados del juego */
 .peleas{padding:clamp(20px,3vw,44px) var(--lado) 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(30px,3.4vw,56px) clamp(16px,1.8vw,32px)}
@@ -100,9 +101,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 <header class="portada">
   <h1><img src="img/logo.webp" alt="Helbreath Risen" width="921" height="667"></h1>
-  <p>El Helbreath de siempre, hecho de nuevo en 3D y dentro del navegador.</p>
+  <p>El Helbreath de siempre, hecho de nuevo en 3D. Se juega en el navegador o con el programa para Windows y Mac.</p>
   <p class="estado"><i></i>Servidor online, en prueba cerrada</p>
-  <div class="acciones"><button class="boton" id="quiero" type="button" aria-expanded="false" aria-controls="tester">Quiero ser tester</button><button class="boton cerrado" type="button" disabled>Entrar a jugar: próximamente</button><a class="boton sec" href="guia/index.html">Guía del juego</a></div>
+  <div class="acciones"><button class="boton" id="quiero" type="button" aria-expanded="false" aria-controls="tester">Quiero ser tester</button><button class="boton cerrado" type="button" disabled>Entrar a jugar: próximamente</button><a class="boton sec" href="#descarga">Descargar</a><a class="boton sec" href="guia/index.html">Guía del juego</a></div>
   <form class="tester" id="tester" hidden>
     <label for="correo">Deja tu correo y te llega la invitación con los pasos para entrar. Tenemos cupos limitados.</label>
     <div><input id="correo" type="email" name="correo" autocomplete="email" maxlength="120" placeholder="tu@correo.com" required><button class="boton" type="submit">Anotarme</button></div>
@@ -177,6 +178,16 @@ button{font:inherit;color:inherit;cursor:pointer}
   <figure><video src="img/v_giro.mp4" poster="img/v_giro.webp" muted loop playsinline preload="none" aria-label="La cámara da una vuelta completa alrededor de un guerrero con el set God que pelea con el Cronófago"></video><figcaption><h3>Todo en 3D</h3><p>El set God contra el Cronófago, visto por los cuatro costados.</p></figcaption></figure>
   <figure><video src="img/v_interior.mp4" poster="img/v_interior.webp" muted loop playsinline preload="none" aria-label="Una maga dentro de la tienda de magia, con estantes de libros y un círculo de runas en el suelo"></video><figcaption><h3>La tienda de magia</h3><p>Los edificios se visitan por dentro. Acá compras magias y báculos.</p></figcaption></figure>
   <figure><video src="img/v_portal.mp4" poster="img/v_portal.webp" muted loop playsinline preload="none" aria-label="Una maga parada sobre un portal de piedra con runas encendidas"></video><figcaption><h3>Portales de piedra</h3><p>Están en el suelo, como en el original. Con Recall abres el mapa de tu ciudad y tocas dónde quieres aparecer.</p></figcaption></figure>
+</section>
+
+<section class="trailer descarga" id="descarga">
+  <h2>Descarga el juego</h2>
+  <p>Es el mismo juego de la web, con el mismo servidor y tus mismos personajes, en su propia ventana. Entras con el correo con el que te anotaste como tester.</p>
+  <div class="acciones"><a class="boton" href="https://github.com/juanmanuel-arch/helbreath-risen/releases/download/programa-1.0.0/HelbreathRisen-Windows.exe">Windows 10 y 11 (115 MB)</a><a class="boton" href="https://github.com/juanmanuel-arch/helbreath-risen/releases/download/programa-1.0.0/HelbreathRisen-Mac.dmg">Mac (207 MB)</a></div>
+  <details><summary>Si Windows o el Mac muestran un aviso al abrirlo</summary>
+    <p>El programa todavía no tiene firma digital, por eso aparece.</p>
+    <p>En Windows: toca Más información y después Ejecutar de todas formas.</p>
+    <p>En Mac: arrastra el juego a Aplicaciones y ábrelo. Si lo bloquea, entra a Ajustes del Sistema, Privacidad y seguridad, y toca Abrir de todos modos.</p></details>
 </section>
 </main>
 
