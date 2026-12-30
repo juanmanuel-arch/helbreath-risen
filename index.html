@@ -270,5 +270,5 @@ const alaVista = new Set(), corre = (v) => { const si = alaVista.has(v) && (!qui
 const mira = new IntersectionObserver((l) => { for (const e of l) { e.isIntersecting ? alaVista.add(e.target) : alaVista.delete(e.target); corre(e.target); } }, { threshold: 0.25 });
 for (const v of document.querySelectorAll('video[muted]')) { mira.observe(v); if (quieto) v.onclick = () => { v.dataset.pide = v.dataset.pide ? '' : 1; corre(v); }; }
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e25eec395a144b1a8305e012f98f1826"}'></script></body>
+<script>try{(function(){var d=new Date().toDateString(),k='hbr_visita',p='';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);p='&p=1'}navigator.sendBeacon('https://helbreathrisen.cl/visita?s=web'+p)})()}catch(e){}</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e25eec395a144b1a8305e012f98f1826"}'></script></body>
 </html>
